@@ -4,7 +4,7 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="description" content="Find existing Python functions and inspect their sources before writing new code.">
-    <title>{% block title %}Code Reuse Search{% endblock %}</title>
+    <title>{% block title %}Codreuse · Python Code Search{% endblock %}</title>
     <link rel="stylesheet" href="{{ url_for('static', filename='dashboard.css') }}">
   </head>
   <body>
@@ -12,7 +12,7 @@
     <header class="topbar">
       <div class="shell topbar-inner">
         <a class="brand" href="{{ url_for('search_page') }}">
-          <span class="brand-mark" aria-hidden="true">&lt;/&gt;</span> Code Reuse Search
+          <span class="brand-mark" aria-hidden="true">&gt;_</span> Codreuse
         </a>
         <nav aria-label="Dashboard">
           <a href="{{ url_for('search_page') }}"{% if request.endpoint == 'search_page' %} aria-current="page"{% endif %}>Search</a>
@@ -20,8 +20,15 @@
         </nav>
       </div>
     </header>
-    <main id="main" class="shell">
-      {% block content %}{% endblock %}
+    <main id="main">
+      <header class="hero">
+        <div class="shell intro">
+          {% block intro %}{% endblock %}
+        </div>
+      </header>
+      <div class="shell main-content">
+        {% block content %}{% endblock %}
+      </div>
     </main>
   </body>
 </html>

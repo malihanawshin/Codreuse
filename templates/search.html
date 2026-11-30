@@ -1,10 +1,10 @@
 {% extends "base.html" %}
-{% block content %}
-  <header class="intro">
-    <h1>Find code worth reusing.</h1>
-    <p>Find reusable Python functions in a public GitHub repository or explore the demo workspace.</p>
-  </header>
+{% block intro %}
+  <h1>Find reusable Python code</h1>
+  <p>Search a public GitHub repository or try the demo workspace. Inspect the source before you reuse it.</p>
+{% endblock %}
 
+{% block content %}
   <div class="workspace">
     <aside class="panel workspace-panel">
       <form class="repository-form" action="{{ url_for('search_page') }}" method="get">

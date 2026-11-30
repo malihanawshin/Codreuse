@@ -1,10 +1,10 @@
 {% extends "base.html" %}
-{% block title %}Retrieval Benchmark · Code Reuse Search{% endblock %}
+{% block title %}Retrieval Benchmark · Codreuse{% endblock %}
+{% block intro %}
+  <h1>Retrieval benchmark</h1>
+  <p>Compare two search methods across {{ report.positives + report.negatives }} hand-written tasks in the demo workspace.</p>
+{% endblock %}
 {% block content %}
-  <header class="intro">
-    <h1>Retrieval benchmark.</h1>
-    <p>Compare two search methods across {{ report.positives + report.negatives }} hand-written tasks in the demo workspace.</p>
-  </header>
   <div class="benchmark-grid">
     {% for ranker in report.rankers %}
       <section class="panel benchmark-card">
