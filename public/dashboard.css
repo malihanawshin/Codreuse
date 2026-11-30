@@ -92,22 +92,23 @@ code { font-family: var(--code); }
 .panel { min-width: 0; background: var(--surface); border: 1px solid var(--line); border-radius: 12px; box-shadow: 0 4px 16px #1b285108; }
 .panel h2 { font-size: 1.05rem; line-height: 1.35; letter-spacing: -.025em; }
 .search-panel { grid-area: search; overflow: hidden; }
-.workspace-panel { grid-area: sidebar; display: grid; gap: 14px; background: none; border: 0; box-shadow: none; }
-.repository-form, .workspace-context { padding: 19px; background: var(--surface); border: 1px solid var(--line); border-radius: 12px; box-shadow: 0 4px 16px #1b285108; }
-.repository-form { display: grid; gap: 9px; }
+.workspace-context { grid-area: sidebar; padding: 19px; }
+.repository-form { display: grid; gap: 6px; padding: 12px 22px 13px; }
+.repository-form:last-of-type { border-bottom: 1px solid var(--line); }
+.repository-form label { font-size: .875rem; font-weight: 680; }
+.repository-field { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 8px; }
 .repository-form input {
   width: 100%;
   min-width: 0;
   padding: 9px 10px;
   border: 1px solid var(--input-line);
   border-radius: 6px;
-  background: #f9faff;
+  background: var(--surface);
   color: var(--ink);
   font-size: .875rem;
 }
 .repository-form input::placeholder, .search-field input::placeholder { color: #66748d; }
 .repository-form button {
-  justify-self: start;
   padding: 7px 11px;
   border: 1px solid #cdd2f1;
   border-radius: 6px;
@@ -118,8 +119,8 @@ code { font-family: var(--code); }
 }
 .repository-form button:hover { background: #dfe2ff; }
 .repository-form p, .workspace-context > p { color: var(--muted); font-size: .875rem; }
-.workspace-context h3 { font-size: .95rem; overflow-wrap: anywhere; }
-.workspace-context h3 a { text-underline-offset: 3px; }
+.workspace-context h2 { overflow-wrap: anywhere; }
+.workspace-context h2 a { text-underline-offset: 3px; }
 .workspace-context > p { margin-top: 3px; }
 .demo-link { display: inline-block; color: var(--brand-hover); margin-top: 9px; font-size: .875rem; text-underline-offset: 3px; }
 .demo-link:first-child { margin-top: 0; }
@@ -143,11 +144,9 @@ code { font-family: var(--code); }
 .examples a { width: fit-content; color: var(--brand-hover); font-size: .875rem; text-decoration-color: #9099d7; text-underline-offset: 3px; }
 .examples a:hover { text-decoration-color: currentColor; }
 
-.panel-header, .search-form { background: #f8f9ff; }
-.panel-header { display: flex; justify-content: space-between; align-items: center; gap: 10px; padding: 19px 22px 0; }
-.panel-header:has(+ .empty) { padding-bottom: 17px; border-bottom: 1px solid var(--line); }
-.method { color: var(--muted); font: .75rem var(--code); border: 1px solid var(--line); border-radius: 5px; padding: 5px 7px; }
-.search-form { padding: 13px 22px 20px; border-bottom: 1px solid var(--line); }
+.panel-header, .repository-form, .search-form { background: #f8f9ff; }
+.panel-header { padding: 19px 22px 0; }
+.search-form { padding: 3px 22px 20px; border-bottom: 1px solid var(--line); }
 .search-field { display: flex; gap: 12px; align-items: center; padding: 5px 5px 5px 14px; background: var(--surface); border: 1px solid var(--input-line); border-radius: 8px; }
 .search-field:focus-within { outline: 2px solid var(--brand); outline-offset: 2px; }
 .search-icon { position: relative; display: block; flex: 0 0 13px; height: 13px; border: 1.5px solid var(--brand); border-radius: 50%; }
@@ -200,11 +199,8 @@ td code, .table-outcome { font-size: .8125rem; }
   .workspace {
     gap: 14px;
     grid-template-columns: minmax(0, 1fr);
-    grid-template-areas: "repository" "search" "context";
+    grid-template-areas: "search" "sidebar";
   }
-  .workspace-panel { display: contents; }
-  .repository-form { grid-area: repository; }
-  .workspace-context { grid-area: context; }
   .library-nav { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .examples { display: flex; gap: 7px 15px; flex-wrap: wrap; }
   .examples h3 { width: 100%; }
@@ -221,9 +217,12 @@ td code, .table-outcome { font-size: .8125rem; }
   .intro { padding: 27px 0 29px; }
   .intro p { font-size: 1rem; }
   .main-content { padding-top: 15px; }
-  .repository-form, .workspace-context, .benchmark-card, .task-panel { padding: 15px; }
+  .workspace-context, .benchmark-card, .task-panel { padding: 15px; }
   .panel-header { padding: 15px 14px 0; }
-  .search-form { padding: 10px 14px 15px; }
+  .repository-form { padding: 11px 14px; }
+  .repository-field { grid-template-columns: minmax(0, 1fr); }
+  .repository-field button { justify-self: start; }
+  .search-form { padding: 3px 14px 15px; }
   .result, .results-heading, .empty { padding-inline: 14px; }
   .metrics > div { padding: 8px; }
 }
