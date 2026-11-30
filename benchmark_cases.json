@@ -1,0 +1,38 @@
+[
+  {
+    "query": "Find the last business day of a month, accounting for public holidays.",
+    "expected": "calendar_team/business_days.py::last_business_day"
+  },
+  {
+    "query": "Find the last weekday of a month using weekends only.",
+    "expected": "reporting_team/exports.py::last_weekday"
+  },
+  {
+    "query": "Advance a date by five business days, skipping holidays.",
+    "expected": "calendar_team/business_days.py::add_business_days"
+  },
+  {
+    "query": "Determine whether two inclusive date ranges share a day.",
+    "expected": "calendar_team/business_days.py::date_ranges_overlap"
+  },
+  {
+    "query": "Serialize a table with a header row and return CSV text.",
+    "expected": "reporting_team/exports.py::rows_to_csv"
+  },
+  {
+    "query": "Remove duplicate values but preserve first appearance.",
+    "expected": "data_team/cleanup.py::unique_in_order"
+  },
+  {
+    "query": "Read newline-delimited JSON objects, skipping blank lines.",
+    "expected": "data_team/cleanup.py::parse_json_lines"
+  },
+  {
+    "query": "Write rows to an Excel workbook with two sheets and a header row.",
+    "expected": null
+  },
+  {
+    "query": "Compute a SHA256 checksum.",
+    "expected": null
+  }
+]
