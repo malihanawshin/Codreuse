@@ -2,6 +2,25 @@
 
 A dependency-free Python CLI that helps developers and coding assistants find existing functions across a workspace before implementing a feature. Search with a short task description and get ranked candidates with their file locations, signatures, docstrings, and matched terms.
 
+## Dashboard
+
+The web demo searches the bundled sample libraries, supports library filters and expandable source code, and includes a benchmark view with per-task results. It uses the same Python ranker as the CLI.
+
+```sh
+python3 -m venv .venv
+source .venv/bin/activate
+python -m pip install -r requirements.txt
+python -m flask --app app run
+```
+
+Open [localhost:5000](http://127.0.0.1:5000).
+
+### Deploy to Vercel
+
+Import the GitHub repository in Vercel with its root set to the directory containing `app.py`. Select the Flask framework preset if it is not picked up automatically. The app uses Vercel's Python runtime with no custom build command, database, or API keys. The hosted demo searches only the bundled sample libraries.
+
+Alternatively, run `vercel deploy` for a preview from the project directory using an authenticated Vercel CLI (48.2.10 or newer). See the [Vercel Flask guide](https://vercel.com/docs/frameworks/backend/flask).
+
 ## Quick start
 
 Requires Python 3.10 or newer. Run these commands from the repository root.

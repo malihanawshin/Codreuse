@@ -1,0 +1,52 @@
+{% extends "base.html" %}
+{% block title %}Retrieval Benchmark · Code Reuse Search{% endblock %}
+{% block content %}
+  <header class="intro">
+    <h1>Retrieval benchmark.</h1>
+    <p>Compare two search methods across {{ report.positives + report.negatives }} hand-written tasks in the demo workspace.</p>
+  </header>
+  <div class="benchmark-grid">
+    {% for ranker in report.rankers %}
+      <section class="panel benchmark-card">
+        <h2>{{ ranker.name }}</h2>
+        <dl class="metrics">
+          <div><dt>Correct first</dt><dd>{{ ranker.first }}<span>/{{ report.positives }}</span></dd></div>
+          <div><dt>Correct in top 3</dt><dd>{{ ranker.top_three }}<span>/{{ report.positives }}</span></dd></div>
+          <div><dt>No-fit tasks with suggestions</dt><dd>{{ ranker.unsuitable_suggestions }}<span>/{{ report.negatives }}</span></dd></div>
+        </dl>
+      </section>
+    {% endfor %}
+  </div>
+  <section class="panel task-panel">
+    <h2>Task-by-task results</h2>
+    <p>These scores measure retrieval on a synthetic workspace. A ranked suggestion can still be unsuitable for the task.</p>
+    <div class="table-scroll" tabindex="0" role="region" aria-label="Benchmark task results">
+      <table>
+        <thead>
+          <tr>
+            <th scope="col">Task</th>
+            <th scope="col">Expected function</th>
+            <th scope="col">Name overlap</th>
+            <th scope="col">BM25</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for baseline in report.rankers[0].rows %}
+            {% set bm25 = report.rankers[1].rows[loop.index0] %}
+            <tr>
+              <th scope="row">{{ baseline.query }}</th>
+              <td>{% if baseline.expected %}<code>{{ baseline.expected.split("::")[1] }}</code>{% else %}None{% endif %}</td>
+              {% for row in [baseline, bm25] %}
+                <td>
+                  {% if row.winner %}<code>{{ row.winner.split("::")[1] }}</code>{% else %}No suggestion{% endif %}
+                  {% if row.expected %}<span class="table-outcome">{{ row.outcome|capitalize }}</span>
+                  {% elif row.winner %}<span class="table-outcome">Unsuitable suggestion</span>{% endif %}
+                </td>
+              {% endfor %}
+            </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </section>
+{% endblock %}
