@@ -4,7 +4,11 @@ A dependency-free Python CLI that helps developers and coding assistants find ex
 
 ## Dashboard
 
-The web demo searches the bundled sample libraries, supports library filters and expandable source code, and includes a benchmark view with per-task results. It uses the same Python ranker as the CLI.
+The dashboard searches public Python repositories on GitHub. Paste a repository URL, select **Load repository**, then describe the function you need. Results link to the original files and include expandable source previews. The bundled demo workspace also supports library filters. Both workspaces use the same Python ranker as the CLI.
+
+GitHub searches use the repository's default branch and index Python source without executing it. On each warm server instance, recent indexes can be reused for up to five minutes. The hosted search is designed for smaller repositories. It accepts up to 12 MiB of compressed archive data, 64 MiB expanded, 700 Python files, and 8 MiB of Python source. Individual files over 256 KiB or files that cannot be parsed are skipped. For larger or private projects, use the CLI on a local checkout.
+
+The Benchmark tab reports per-task results for the bundled synthetic cases.
 
 ```sh
 python3 -m venv .venv
@@ -17,7 +21,7 @@ Open [localhost:5000](http://127.0.0.1:5000).
 
 ### Deploy to Vercel
 
-Import the GitHub repository in Vercel with its root set to the directory containing `app.py`. Select the Flask framework preset if it is not picked up automatically. The app uses Vercel's Python runtime with no custom build command, database, or API keys. The hosted demo searches only the bundled sample libraries.
+Import the GitHub repository in Vercel with its root set to the directory containing `app.py`. Select the Flask framework preset if it is not picked up automatically. The app uses Vercel's Python runtime with no custom build command, database, or API keys.
 
 Alternatively, run `vercel deploy` for a preview from the project directory using an authenticated Vercel CLI (48.2.10 or newer). See the [Vercel Flask guide](https://vercel.com/docs/frameworks/backend/flask).
 

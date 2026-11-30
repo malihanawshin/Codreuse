@@ -61,6 +61,12 @@ class FunctionVisitor(ast.NodeVisitor):
     visit_AsyncFunctionDef = visit_FunctionDef
 
 
+def functions_in_source(source, relative_path):
+    visitor = FunctionVisitor(relative_path)
+    visitor.visit(ast.parse(source, filename=relative_path))
+    return visitor.functions
+
+
 def discover(root):
     if not root.is_dir():
         raise ValueError(f"workspace is not a directory: {root}")
@@ -74,12 +80,9 @@ def discover(root):
             relative_path = path.relative_to(root).as_posix()
             try:
                 with tokenize.open(path) as source:
-                    tree = ast.parse(source.read(), filename=relative_path)
+                    functions.extend(functions_in_source(source.read(), relative_path))
             except (SyntaxError, UnicodeError, OSError) as error:
                 raise ValueError(f"could not index {relative_path}: {error}") from error
-            visitor = FunctionVisitor(relative_path)
-            visitor.visit(tree)
-            functions.extend(visitor.functions)
     return functions
 
 

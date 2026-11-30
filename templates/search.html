@@ -2,27 +2,49 @@
 {% block content %}
   <header class="intro">
     <h1>Find code worth reusing.</h1>
-    <p>Search across sample Python libraries and inspect each match at its source.</p>
+    <p>Find reusable Python functions in a public GitHub repository or explore the demo workspace.</p>
   </header>
 
   <div class="workspace">
     <aside class="panel workspace-panel">
-      <h2>Demo workspace</h2>
-      <p>{{ function_count }} functions across {{ libraries|length }} simulated teams</p>
-      <nav class="library-nav" aria-label="Filter results by library">
-        {% for key, count in [("", function_count)] + libraries.items()|list %}
-          <a href="{{ url_for('search_page', q=query, library=key) }}"{% if key == library %} aria-current="true"{% endif %}>
-            <span>{{ key|replace("_", " ")|capitalize if key else "All libraries" }}</span>
-            <span class="library-count">{{ count }}</span>
-          </a>
-        {% endfor %}
-      </nav>
-      <div class="examples">
-        <h3>Try an example</h3>
-        {% for label, example in demos %}
-          <a href="{{ url_for('search_page', q=example) }}">{{ label }}</a>
-        {% endfor %}
-      </div>
+      <form class="repository-form" action="{{ url_for('search_page') }}" method="get">
+        <h2><label for="repository">GitHub repository</label></h2>
+        <input id="repository" name="repo" type="url" value="{{ repo_link }}" maxlength="250"
+               placeholder="https://github.com/owner/repo" aria-describedby="repository-help" required>
+        <p id="repository-help">Public repositories · default branch</p>
+        <button type="submit">Load repository</button>
+      </form>
+      {% if repo_link %}
+        <div class="workspace-context">
+          {% if remote %}
+            <h3><a href="https://github.com/{{ slug }}">{{ slug }}</a></h3>
+            <p>{{ remote.function_count }} functions · {{ remote.parsed_files }} Python files indexed</p>
+            {% if remote.skipped_files %}
+              <p>{{ remote.skipped_files }} oversized or unreadable {{ "file" if remote.skipped_files == 1 else "files" }} skipped</p>
+            {% endif %}
+          {% endif %}
+          <a class="demo-link" href="{{ url_for('search_page') }}">Back to demo workspace</a>
+        </div>
+      {% else %}
+        <div class="workspace-context">
+          <h3>Demo workspace</h3>
+          <p>{{ function_count }} functions across {{ libraries|length }} simulated teams</p>
+          <nav class="library-nav" aria-label="Filter results by library">
+            {% for key, count in [("", function_count)] + libraries.items()|list %}
+              <a href="{{ url_for('search_page', q=query, library=key) }}"{% if key == library %} aria-current="true"{% endif %}>
+                <span>{{ key|replace("_", " ")|capitalize if key else "All libraries" }}</span>
+                <span class="library-count">{{ count }}</span>
+              </a>
+            {% endfor %}
+          </nav>
+          <div class="examples">
+            <h3>Try an example</h3>
+            {% for label, example in demos %}
+              <a href="{{ url_for('search_page', q=example) }}">{{ label }}</a>
+            {% endfor %}
+          </div>
+        </div>
+      {% endif %}
     </aside>
 
     <section class="panel search-panel" aria-labelledby="search-heading">
@@ -30,20 +52,34 @@
         <h2 id="search-heading">Search Python functions</h2>
         <span class="method">BM25</span>
       </header>
+      {% if not repository_error %}
       <form class="search-form" method="get" action="{{ url_for('search_page') }}">
         <label class="sr-only" for="query">Describe the function you need</label>
         <div class="search-field">
           <span class="search-icon" aria-hidden="true"></span>
           <input id="query" name="q" type="search" value="{{ query }}" maxlength="240"
                  placeholder="Describe the function you need" required>
-          {% if library %}<input name="library" type="hidden" value="{{ library }}">{% endif %}
+          {% if remote %}<input name="repo" type="hidden" value="https://github.com/{{ slug }}">
+          {% elif library %}<input name="library" type="hidden" value="{{ library }}">{% endif %}
           <button type="submit">Search</button>
         </div>
       </form>
-      {% if error or not results %}
+      {% endif %}
+      {% if repository_error or error or not results %}
         <div class="empty">
-          <h3>{{ "Search needs more detail" if error else "No keyword matches" }}</h3>
-          <p>{{ error or "Try a different term or search across all libraries." }}</p>
+          {% if repository_error %}
+            <h3>Couldn’t load repository</h3>
+            <p>{{ repository_error }}</p>
+          {% elif error %}
+            <h3>Search needs more detail</h3>
+            <p>{{ error }}</p>
+          {% elif not query %}
+            <h3>{{ "Repository ready to search" if remote else "Search the demo workspace" }}</h3>
+            <p>Describe a Python function you need, such as “retry failed requests” or “parse a version string”.</p>
+          {% else %}
+            <h3>No keyword matches</h3>
+            <p>{{ "Try a different term." if remote else "Try a different term or search across all libraries." }}</p>
+          {% endif %}
         </div>
       {% else %}
         <div class="results-heading">
@@ -51,15 +87,18 @@
           <span>{{ results|length }} shown</span>
         </div>
         <ol class="results">
-          {% for match, source in results %}
+          {% for match, source, source_url in results %}
             {% set function = match.function %}
             <li class="result">
               <div class="result-header">
                 <h4><code>{{ function.name }}</code></h4>
                 <span class="score" title="BM25 keyword relevance score">Score {{ "%.2f"|format(match.score) }}</span>
               </div>
-              <p class="location"><code>{{ function.path }}:{{ function.line }}</code></p>
-              {% if function.docstring %}<p class="docstring">{{ function.docstring }}</p>{% endif %}
+              <p class="location">
+                {% if source_url %}<a href="{{ source_url }}"><code>{{ function.path }}:{{ function.line }}</code></a>
+                {% else %}<code>{{ function.path }}:{{ function.line }}</code>{% endif %}
+              </p>
+              {% if function.docstring %}<p class="docstring">{{ function.docstring|truncate(500) }}</p>{% endif %}
               <div class="result-footer">
                 <p class="terms"><span>Matched</span> {{ match.terms|join(" · ") }}</p>
                 <details>
