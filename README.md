@@ -18,6 +18,10 @@ Codreuse uses Python’s abstract syntax tree (AST) to extract public functions 
 
 The hosted dashboard indexes the default branch of public GitHub repositories. It supports up to 700 Python files and 8 MiB of Python source, with additional archive-size limits. Files over 256 KiB and files that cannot be parsed are skipped. Use the CLI on a local checkout to search larger or private repositories.
 
+## Screenshot
+
+![Codreuse dashboard showing the GitHub repository input and ranked Python function matches](docs/images/codreuse-dashboard.png)
+
 ## Run locally
 
 Run these commands from the repository root. Use Python 3.12 for the dashboard.
