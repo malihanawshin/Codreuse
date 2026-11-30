@@ -1,24 +1,57 @@
 {% extends "base.html" %}
-{% block intro %}
-  <h1>Find reusable Python code</h1>
-  <p>Search a public GitHub repository or try the demo workspace. Inspect the source before you reuse it.</p>
-{% endblock %}
-
 {% block content %}
+  <header class="intro">
+    <h1>Find code worth reusing.</h1>
+    <p>Find reusable Python functions in a public GitHub repository or explore the demo workspace.</p>
+  </header>
+
   <div class="workspace">
+    <aside class="panel workspace-panel">
+      <form class="repository-form" action="{{ url_for('search_page') }}" method="get">
+        <h2><label for="repository">GitHub repository</label></h2>
+        <input id="repository" name="repo" type="url" value="{{ repo_link }}" maxlength="250"
+               placeholder="https://github.com/owner/repo" aria-describedby="repository-help" required>
+        <p id="repository-help">Public repositories · default branch</p>
+        <button type="submit">Load repository</button>
+      </form>
+      {% if repo_link %}
+        <div class="workspace-context">
+          {% if remote %}
+            <h3><a href="https://github.com/{{ slug }}">{{ slug }}</a></h3>
+            <p>{{ remote.function_count }} functions · {{ remote.parsed_files }} Python files indexed</p>
+            {% if remote.skipped_files %}
+              <p>{{ remote.skipped_files }} oversized or unreadable {{ "file" if remote.skipped_files == 1 else "files" }} skipped</p>
+            {% endif %}
+          {% endif %}
+          <a class="demo-link" href="{{ url_for('search_page') }}">Back to demo workspace</a>
+        </div>
+      {% else %}
+        <div class="workspace-context">
+          <h3>Demo workspace</h3>
+          <p>{{ function_count }} functions across {{ libraries|length }} simulated teams</p>
+          <nav class="library-nav" aria-label="Filter results by library">
+            {% for key, count in [("", function_count)] + libraries.items()|list %}
+              <a href="{{ url_for('search_page', q=query, library=key) }}"{% if key == library %} aria-current="true"{% endif %}>
+                <span>{{ key|replace("_", " ")|capitalize if key else "All libraries" }}</span>
+                <span class="library-count">{{ count }}</span>
+              </a>
+            {% endfor %}
+          </nav>
+          <div class="examples">
+            <h3>Try an example</h3>
+            {% for label, example in demos %}
+              <a href="{{ url_for('search_page', q=example) }}">{{ label }}</a>
+            {% endfor %}
+          </div>
+        </div>
+      {% endif %}
+    </aside>
+
     <section class="panel search-panel" aria-labelledby="search-heading">
       <header class="panel-header">
         <h2 id="search-heading">Search Python functions</h2>
+        <span class="method">BM25</span>
       </header>
-      <form class="repository-form" action="{{ url_for('search_page') }}" method="get">
-        <label for="repository">GitHub repository URL</label>
-        <div class="repository-field">
-          <input id="repository" name="repo" type="url" value="{{ repo_link }}" maxlength="250"
-                 placeholder="https://github.com/owner/repo" aria-describedby="repository-help" required>
-          <button type="submit">Load repository</button>
-        </div>
-        <p id="repository-help">Public repositories · default branch</p>
-      </form>
       {% if not repository_error %}
       <form class="search-form" method="get" action="{{ url_for('search_page') }}">
         <label class="sr-only" for="query">Describe the function you need</label>
@@ -59,7 +92,7 @@
             <li class="result">
               <div class="result-header">
                 <h4><code>{{ function.name }}</code></h4>
-                <span class="score" title="Keyword relevance score">Score {{ "%.2f"|format(match.score) }}</span>
+                <span class="score" title="BM25 keyword relevance score">Score {{ "%.2f"|format(match.score) }}</span>
               </div>
               <p class="location">
                 {% if source_url %}<a href="{{ source_url }}"><code>{{ function.path }}:{{ function.line }}</code></a>
@@ -78,35 +111,5 @@
         </ol>
       {% endif %}
     </section>
-
-    <aside class="panel workspace-context">
-      {% if repo_link %}
-        {% if remote %}
-          <h2><a href="https://github.com/{{ slug }}">{{ slug }}</a></h2>
-          <p>{{ remote.function_count }} functions · {{ remote.parsed_files }} Python files indexed</p>
-          {% if remote.skipped_files %}
-            <p>{{ remote.skipped_files }} oversized or unreadable {{ "file" if remote.skipped_files == 1 else "files" }} skipped</p>
-          {% endif %}
-        {% endif %}
-        <a class="demo-link" href="{{ url_for('search_page') }}">Back to demo workspace</a>
-      {% else %}
-        <h2>Demo workspace</h2>
-        <p>{{ function_count }} functions across {{ libraries|length }} simulated teams</p>
-        <nav class="library-nav" aria-label="Filter results by library">
-          {% for key, count in [("", function_count)] + libraries.items()|list %}
-            <a href="{{ url_for('search_page', q=query, library=key) }}"{% if key == library %} aria-current="true"{% endif %}>
-              <span>{{ key|replace("_", " ")|capitalize if key else "All libraries" }}</span>
-              <span class="library-count">{{ count }}</span>
-            </a>
-          {% endfor %}
-        </nav>
-        <div class="examples">
-          <h3>Try an example</h3>
-          {% for label, example in demos %}
-            <a href="{{ url_for('search_page', q=example) }}">{{ label }}</a>
-          {% endfor %}
-        </div>
-      {% endif %}
-    </aside>
   </div>
 {% endblock %}
