@@ -54,7 +54,7 @@ main.shell { padding-bottom: 62px; }
 .search-intro { padding-top: 25.5px; }
 .intro h1 {
   font-family: Georgia, "Times New Roman", serif;
-  font-size: clamp(2.45rem, 5.3vw, 4.2rem);
+  font-size: clamp(1.225rem, 2.65vw, 2.1rem);
   line-height: 1.07;
   font-weight: 400;
   letter-spacing: -.06em;
