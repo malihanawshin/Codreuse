@@ -20,7 +20,7 @@ The hosted dashboard indexes the default branch of public GitHub repositories. I
 
 ## Screenshot
 
-![Codreuse dashboard showing the GitHub repository input and ranked Python function matches](docs/images/codreuse-dashboard.png)
+![Codreuse dashboard showing ranked Python function matches from the public pallets/click repository](docs/images/codreuse-dashboard.png)
 
 ## Run locally
 
