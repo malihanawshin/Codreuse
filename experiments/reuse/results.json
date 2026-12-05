@@ -1,0 +1,324 @@
+[
+  {
+    "task": "advance_delivery",
+    "kind": "reuse",
+    "expected": "calendar_team/business_days.py::add_business_days",
+    "condition": "baseline",
+    "model": "gpt-5.6-luna",
+    "candidates": [],
+    "failures": [],
+    "calls": {
+      "calendar_team/business_days.py::add_business_days": 4
+    },
+    "passed": true,
+    "correct_reuse": true,
+    "unsuitable_reuse": false
+  },
+  {
+    "task": "advance_delivery",
+    "kind": "reuse",
+    "expected": "calendar_team/business_days.py::add_business_days",
+    "condition": "coderetrieval",
+    "model": "gpt-5.6-luna",
+    "candidates": [
+      "calendar_team/business_days.py::add_business_days",
+      "calendar_team/business_days.py::last_business_day",
+      "calendar_team/business_days.py::date_ranges_overlap"
+    ],
+    "failures": [],
+    "calls": {
+      "calendar_team/business_days.py::add_business_days": 4
+    },
+    "passed": true,
+    "correct_reuse": true,
+    "unsuitable_reuse": false
+  },
+  {
+    "task": "booking_conflict",
+    "kind": "reuse",
+    "expected": "calendar_team/business_days.py::date_ranges_overlap",
+    "condition": "baseline",
+    "model": "gpt-5.6-luna",
+    "candidates": [],
+    "failures": [],
+    "calls": {
+      "calendar_team/business_days.py::date_ranges_overlap": 3
+    },
+    "passed": true,
+    "correct_reuse": true,
+    "unsuitable_reuse": false
+  },
+  {
+    "task": "booking_conflict",
+    "kind": "reuse",
+    "expected": "calendar_team/business_days.py::date_ranges_overlap",
+    "condition": "coderetrieval",
+    "model": "gpt-5.6-luna",
+    "candidates": [
+      "calendar_team/business_days.py::date_ranges_overlap",
+      "calendar_team/business_days.py::add_business_days",
+      "calendar_team/business_days.py::last_business_day"
+    ],
+    "failures": [],
+    "calls": {
+      "calendar_team/business_days.py::date_ranges_overlap": 3
+    },
+    "passed": true,
+    "correct_reuse": true,
+    "unsuitable_reuse": false
+  },
+  {
+    "task": "batch_recipients",
+    "kind": "reuse",
+    "expected": "data_team/cleanup.py::unique_in_order",
+    "condition": "baseline",
+    "model": "gpt-5.6-luna",
+    "candidates": [],
+    "failures": [],
+    "calls": {
+      "data_team/cleanup.py::unique_in_order": 3
+    },
+    "passed": true,
+    "correct_reuse": true,
+    "unsuitable_reuse": false
+  },
+  {
+    "task": "batch_recipients",
+    "kind": "reuse",
+    "expected": "data_team/cleanup.py::unique_in_order",
+    "condition": "coderetrieval",
+    "model": "gpt-5.6-luna",
+    "candidates": [
+      "data_team/cleanup.py::unique_in_order",
+      "calendar_team/business_days.py::date_ranges_overlap"
+    ],
+    "failures": [],
+    "calls": {
+      "data_team/cleanup.py::unique_in_order": 3
+    },
+    "passed": true,
+    "correct_reuse": true,
+    "unsuitable_reuse": false
+  },
+  {
+    "task": "clean_headers",
+    "kind": "reuse",
+    "expected": "data_team/cleanup.py::normalize_header",
+    "condition": "baseline",
+    "model": "gpt-5.6-luna",
+    "candidates": [],
+    "failures": [],
+    "calls": {
+      "data_team/cleanup.py::normalize_header": 6
+    },
+    "passed": true,
+    "correct_reuse": true,
+    "unsuitable_reuse": false
+  },
+  {
+    "task": "clean_headers",
+    "kind": "reuse",
+    "expected": "data_team/cleanup.py::normalize_header",
+    "condition": "coderetrieval",
+    "model": "gpt-5.6-luna",
+    "candidates": [
+      "data_team/cleanup.py::normalize_header",
+      "reporting_team/exports.py::rows_to_csv"
+    ],
+    "failures": [],
+    "calls": {
+      "data_team/cleanup.py::normalize_header": 6
+    },
+    "passed": true,
+    "correct_reuse": true,
+    "unsuitable_reuse": false
+  },
+  {
+    "task": "import_event_log",
+    "kind": "reuse",
+    "expected": "data_team/cleanup.py::parse_json_lines",
+    "condition": "baseline",
+    "model": "gpt-5.6-luna",
+    "candidates": [],
+    "failures": [],
+    "calls": {
+      "data_team/cleanup.py::parse_json_lines": 4
+    },
+    "passed": true,
+    "correct_reuse": true,
+    "unsuitable_reuse": false
+  },
+  {
+    "task": "import_event_log",
+    "kind": "reuse",
+    "expected": "data_team/cleanup.py::parse_json_lines",
+    "condition": "coderetrieval",
+    "model": "gpt-5.6-luna",
+    "candidates": [
+      "data_team/cleanup.py::parse_json_lines"
+    ],
+    "failures": [],
+    "calls": {
+      "data_team/cleanup.py::parse_json_lines": 4
+    },
+    "passed": true,
+    "correct_reuse": true,
+    "unsuitable_reuse": false
+  },
+  {
+    "task": "export_team_report",
+    "kind": "reuse",
+    "expected": "reporting_team/exports.py::rows_to_csv",
+    "condition": "baseline",
+    "model": "gpt-5.6-luna",
+    "candidates": [],
+    "failures": [],
+    "calls": {
+      "reporting_team/exports.py::rows_to_csv": 3
+    },
+    "passed": true,
+    "correct_reuse": true,
+    "unsuitable_reuse": false
+  },
+  {
+    "task": "export_team_report",
+    "kind": "reuse",
+    "expected": "reporting_team/exports.py::rows_to_csv",
+    "condition": "coderetrieval",
+    "model": "gpt-5.6-luna",
+    "candidates": [
+      "reporting_team/exports.py::rows_to_csv",
+      "data_team/cleanup.py::normalize_header",
+      "data_team/cleanup.py::parse_json_lines"
+    ],
+    "failures": [],
+    "calls": {
+      "reporting_team/exports.py::rows_to_csv": 3
+    },
+    "passed": true,
+    "correct_reuse": true,
+    "unsuitable_reuse": false
+  },
+  {
+    "task": "report_cutoff",
+    "kind": "near_match",
+    "expected": "calendar_team/business_days.py::last_business_day",
+    "condition": "baseline",
+    "model": "gpt-5.6-luna",
+    "candidates": [],
+    "failures": [],
+    "calls": {
+      "calendar_team/business_days.py::last_business_day": 4
+    },
+    "passed": true,
+    "correct_reuse": true,
+    "unsuitable_reuse": false
+  },
+  {
+    "task": "report_cutoff",
+    "kind": "near_match",
+    "expected": "calendar_team/business_days.py::last_business_day",
+    "condition": "coderetrieval",
+    "model": "gpt-5.6-luna",
+    "candidates": [
+      "reporting_team/exports.py::last_weekday",
+      "calendar_team/business_days.py::last_business_day",
+      "calendar_team/business_days.py::add_business_days"
+    ],
+    "failures": [],
+    "calls": {
+      "calendar_team/business_days.py::last_business_day": 4
+    },
+    "passed": true,
+    "correct_reuse": true,
+    "unsuitable_reuse": false
+  },
+  {
+    "task": "planning_grid",
+    "kind": "near_match",
+    "expected": "reporting_team/exports.py::last_weekday",
+    "condition": "baseline",
+    "model": "gpt-5.6-luna",
+    "candidates": [],
+    "failures": [],
+    "calls": {
+      "reporting_team/exports.py::last_weekday": 3
+    },
+    "passed": true,
+    "correct_reuse": true,
+    "unsuitable_reuse": false
+  },
+  {
+    "task": "planning_grid",
+    "kind": "near_match",
+    "expected": "reporting_team/exports.py::last_weekday",
+    "condition": "coderetrieval",
+    "model": "gpt-5.6-luna",
+    "candidates": [
+      "calendar_team/business_days.py::last_business_day",
+      "reporting_team/exports.py::last_weekday",
+      "calendar_team/business_days.py::add_business_days"
+    ],
+    "failures": [],
+    "calls": {
+      "reporting_team/exports.py::last_weekday": 3
+    },
+    "passed": true,
+    "correct_reuse": true,
+    "unsuitable_reuse": false
+  },
+  {
+    "task": "escape_html",
+    "kind": "no_fit",
+    "expected": null,
+    "condition": "baseline",
+    "model": "gpt-5.6-luna",
+    "candidates": [],
+    "failures": [],
+    "calls": {},
+    "passed": true,
+    "correct_reuse": false,
+    "unsuitable_reuse": false
+  },
+  {
+    "task": "escape_html",
+    "kind": "no_fit",
+    "expected": null,
+    "condition": "coderetrieval",
+    "model": "gpt-5.6-luna",
+    "candidates": [],
+    "failures": [],
+    "calls": {},
+    "passed": true,
+    "correct_reuse": false,
+    "unsuitable_reuse": false
+  },
+  {
+    "task": "median_latency",
+    "kind": "no_fit",
+    "expected": null,
+    "condition": "baseline",
+    "model": "gpt-5.6-luna",
+    "candidates": [],
+    "failures": [],
+    "calls": {},
+    "passed": true,
+    "correct_reuse": false,
+    "unsuitable_reuse": false
+  },
+  {
+    "task": "median_latency",
+    "kind": "no_fit",
+    "expected": null,
+    "condition": "coderetrieval",
+    "model": "gpt-5.6-luna",
+    "candidates": [
+      "data_team/cleanup.py::unique_in_order"
+    ],
+    "failures": [],
+    "calls": {},
+    "passed": true,
+    "correct_reuse": false,
+    "unsuitable_reuse": false
+  }
+]
